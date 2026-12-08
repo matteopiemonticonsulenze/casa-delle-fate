@@ -95,12 +95,24 @@
       background: #fff7f2; border: 1px solid #e8c3b0; color: #8a4b32;
       border-radius: 10px; padding: 12px 16px; font-weight: 700; text-align: center;
     }
+
+    .rev-lead { text-align: center; color: #555; margin: -0.4rem auto 1.4rem; max-width: 40rem; }
+    .rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .rev { background: #fff; border: 1px solid #eadfd4; border-radius: 14px; padding: 18px 18px 14px; box-shadow: 0 8px 24px rgba(26,74,107,0.05); }
+    .rev-score { color: #c17a5a; letter-spacing: 0.08em; font-size: 0.78rem; font-weight: 700; }
+    .rev q { display: block; font-family: 'Lora', serif; font-size: 1.02rem; line-height: 1.45; color: #243042; margin: 8px 0 12px; }
+    .rev q:before, .rev q:after { content: ""; }
+    .rev-who { font-size: 0.85rem; color: #666; }
+    .rev-more { text-align: center; margin: 1.2rem 0 0; }
+    .rev-more a { color: #1a4a6b; font-weight: 600; }
+
     @media (max-width: 768px) {
       .lang-switcher { top: 6px; right: 6px; }
       .lang-btn { width: 28px; height: 28px; }
       .gallery { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
       .gallery img { height: 120px; }
       .modal-content { width: 95%; padding: 12px; }
+      .rev-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -120,6 +132,7 @@
       <li><a href="#home" onclick="toggleMenu()" data-i18n="nav_home">Home</a></li>
       <li><a href="#appartamenti" onclick="toggleMenu()" data-i18n="nav_apartments">Appartamenti</a></li>
       <li><a href="#cosa-fare" onclick="toggleMenu()" data-i18n="nav_activities">Cosa fare</a></li>
+      <li><a href="#recensioni" onclick="toggleMenu()" data-i18n="nav_reviews">Recensioni</a></li>
       <li><a href="#prenota" onclick="toggleMenu()" data-i18n="nav_book">Prenota</a></li>
     </ul>
   </nav>
@@ -189,6 +202,46 @@
     </div>
   </section>
 
+  <section id="recensioni" class="section">
+    <div class="container">
+      <h2 data-i18n="rev_title">Dicono di noi</h2>
+      <p class="rev-lead" data-i18n="rev_lead">8,1 su 10 su Booking, da 13 recensioni verificate. Qui le più belle.</p>
+      <div class="rev-grid">
+        <article class="rev">
+          <div class="rev-score">10/10</div>
+          <q>Extrem ruhiges Haus mit privatem Innenhof, Feigenbaum und Liegestühlen, hoch über dem Lago d’Iseo. Giulia hat uns bei der Ankunft so freundlich und kompetent empfangen und uns alles erklärt. Viel Platz und absolute Erholung.</q>
+          <div class="rev-who">Edith · Austria · Booking</div>
+        </article>
+        <article class="rev">
+          <div class="rev-score">9/10</div>
+          <q>Der Hof ist mit kleinen Kindern oder mit Hund super.</q>
+          <div class="rev-who">Markus · Deutschland · Booking</div>
+        </article>
+        <article class="rev">
+          <div class="rev-score">8/10</div>
+          <q>A lovely private, secluded and quiet apartment in a lovely hamlet on an idyllic Italian hill. The agent who met us gave us tomatoes from her garden. We made them into pasta sauce.</q>
+          <div class="rev-who">Brigid · Booking · agosto 2022</div>
+        </article>
+        <article class="rev">
+          <div class="rev-score">Booking</div>
+          <q>Appartamento pulitissimo e dotazione completa di tutto il necessario per il soggiorno. Posizione tranquilla e comoda per escursioni montane o lacustri. Host gentilissima.</q>
+          <div class="rev-who">Esposti · Italia · Booking</div>
+        </article>
+        <article class="rev">
+          <div class="rev-score">Booking</div>
+          <q>Propriétaire très serviable et très gentille, super réactive. Bon rapport qualité prix. Chien accepté.</q>
+          <div class="rev-who">Jerome · France · Booking</div>
+        </article>
+        <article class="rev">
+          <div class="rev-score">Booking</div>
+          <q>La posizione era ottima per chi vuole visitare anche il lago d’Iseo, ottimi sentieri anche nei dintorni.</q>
+          <div class="rev-who">Greta · Italia · Booking</div>
+        </article>
+      </div>
+      <p class="rev-more"><a href="https://www.booking.com/hotel/it/la-casa-delle-fate-solto-collina.html#tab-reviews" target="_blank" rel="noopener" data-i18n="rev_more">Leggi tutte le recensioni su Booking</a></p>
+    </div>
+  </section>
+
   <section id="prenota" class="section bg-light">
     <div class="container">
       <h2 data-i18n="book_title">Prenota o richiedi informazioni</h2>
@@ -247,7 +300,7 @@
     const translations = {
       it: {
         logo: "La Casa delle Fate",
-        nav_home: "Home", nav_apartments: "Appartamenti", nav_activities: "Cosa fare", nav_book: "Prenota",
+        nav_home: "Home", nav_apartments: "Appartamenti", nav_activities: "Cosa fare", nav_reviews: "Recensioni", nav_book: "Prenota",
         hero_title: "La Casa delle Fate",
         hero_sub: "Appartamenti in un edificio storico del 1700<br>a Solto Collina, sul Lago d'Iseo",
         hero_btn: "Scopri gli appartamenti",
@@ -265,13 +318,14 @@
         act2_title: "San Defendente", act2_text: "Breve passeggiata panoramica (circa 40 minuti) fino alla chiesetta con vista mozzafiato su Lago d’Iseo e Monte Isola.",
         act3_title: "Lago d’Iseo & dintorni", act3_text: "Escursioni in barca, visite a Monte Isola, borghi storici e ottima cucina locale. Il lago è a pochi minuti di macchina.",
         more_info: "Maggiori info", discover: "Scopri il percorso",
+        rev_title: "Dicono di noi", rev_lead: "8,1 su 10 su Booking, da 13 recensioni verificate. Qui le più belle.", rev_more: "Leggi tutte le recensioni su Booking",
         book_title: "Prenota o richiedi informazioni", book_sub: "Contattaci per disponibilità e prezzi. Ti risponderemo al più presto.",
         write_us: "Scrivici", name: "Nome", phone: "Telefono", arrival: "Data di arrivo", departure: "Data di partenza", message: "Messaggio", send: "Invia richiesta",
         or_whatsapp: "Oppure scrivici su WhatsApp", chat_mauro: "Chatta con Mauro", phone_label: "Telefono / WhatsApp: 351 975 2062"
       },
       en: {
         logo: "La Casa delle Fate",
-        nav_home: "Home", nav_apartments: "Apartments", nav_activities: "Things to do", nav_book: "Book",
+        nav_home: "Home", nav_apartments: "Apartments", nav_activities: "Things to do", nav_reviews: "Reviews", nav_book: "Book",
         hero_title: "La Casa delle Fate",
         hero_sub: "Apartments in a historic 1700s building<br>in Solto Collina, on Lake Iseo",
         hero_btn: "Discover the apartments",
@@ -289,13 +343,14 @@
         act2_title: "San Defendente", act2_text: "Short panoramic walk (about 40 minutes) to the small church with breathtaking views of Lake Iseo and Monte Isola.",
         act3_title: "Lake Iseo & surroundings", act3_text: "Boat trips, visits to Monte Isola, historic villages and excellent local cuisine. The lake is just a few minutes by car.",
         more_info: "More info", discover: "Discover the trail",
+        rev_title: "What guests say", rev_lead: "8.1 out of 10 on Booking, from 13 verified reviews. A selection of the kindest ones.", rev_more: "Read all reviews on Booking",
         book_title: "Book or request information", book_sub: "Contact us for availability and prices. We will reply as soon as possible.",
         write_us: "Write to us", name: "Name", phone: "Phone", arrival: "Arrival date", departure: "Departure date", message: "Message", send: "Send request",
         or_whatsapp: "Or write to us on WhatsApp", chat_mauro: "Chat with Mauro", phone_label: "Phone / WhatsApp: 351 975 2062"
       },
       de: {
         logo: "La Casa delle Fate",
-        nav_home: "Start", nav_apartments: "Wohnungen", nav_activities: "Aktivitäten", nav_book: "Buchen",
+        nav_home: "Start", nav_apartments: "Wohnungen", nav_activities: "Aktivitäten", nav_reviews: "Bewertungen", nav_book: "Buchen",
         hero_title: "La Casa delle Fate",
         hero_sub: "Wohnungen in einem historischen Gebäude aus dem 18. Jahrhundert<br>in Solto Collina am Lago Iseo",
         hero_btn: "Wohnungen entdecken",
@@ -313,13 +368,14 @@
         act2_title: "San Defendente", act2_text: "Kurzer Panoramaweg (ca. 40 Minuten) zur kleinen Kirche.",
         act3_title: "Lago d'Iseo & Umgebung", act3_text: "Bootsausflüge, Besuche auf Monte Isola, historische Dörfer und lokale Küche.",
         more_info: "Mehr Infos", discover: "Weg entdecken",
+        rev_title: "Das sagen die Gäste", rev_lead: "8,1 von 10 auf Booking, aus 13 geprüften Bewertungen. Eine Auswahl der schönsten.", rev_more: "Alle Bewertungen auf Booking lesen",
         book_title: "Buchen oder Informationen anfragen", book_sub: "Kontaktieren Sie uns für Verfügbarkeit und Preise.",
         write_us: "Schreiben Sie uns", name: "Name", phone: "Telefon", arrival: "Anreisedatum", departure: "Abreisedatum", message: "Nachricht", send: "Anfrage senden",
         or_whatsapp: "Oder schreiben Sie uns auf WhatsApp", chat_mauro: "Chatte mit Mauro", phone_label: "Telefon / WhatsApp: 351 975 2062"
       },
       fr: {
         logo: "La Casa delle Fate",
-        nav_home: "Accueil", nav_apartments: "Appartements", nav_activities: "Que faire", nav_book: "Réserver",
+        nav_home: "Accueil", nav_apartments: "Appartements", nav_activities: "Que faire", nav_reviews: "Avis", nav_book: "Réserver",
         hero_title: "La Casa delle Fate",
         hero_sub: "Appartements dans un bâtiment historique du XVIIIe siècle<br>à Solto Collina, sur le lac d'Iseo",
         hero_btn: "Découvrir les appartements",
@@ -337,13 +393,14 @@
         act2_title: "San Defendente", act2_text: "Courte promenade panoramique (environ 40 minutes) jusqu'à la petite église.",
         act3_title: "Lac d'Iseo & environs", act3_text: "Excursions en bateau, visites de Monte Isola, villages historiques et cuisine locale.",
         more_info: "Plus d'infos", discover: "Découvrir le parcours",
+        rev_title: "Ils en parlent", rev_lead: "8,1 sur 10 sur Booking, d’après 13 avis vérifiés. Une sélection des plus beaux.", rev_more: "Lire tous les avis sur Booking",
         book_title: "Réserver ou demander des informations", book_sub: "Contactez-nous pour les disponibilités et les prix.",
         write_us: "Écrivez-nous", name: "Nom", phone: "Téléphone", arrival: "Date d'arrivée", departure: "Date de départ", message: "Message", send: "Envoyer la demande",
         or_whatsapp: "Ou écrivez-nous sur WhatsApp", chat_mauro: "Discuter avec Mauro", phone_label: "Téléphone / WhatsApp : 351 975 2062"
       },
       nl: {
         logo: "La Casa delle Fate",
-        nav_home: "Home", nav_apartments: "Appartementen", nav_activities: "Wat te doen", nav_book: "Boeken",
+        nav_home: "Home", nav_apartments: "Appartementen", nav_activities: "Wat te doen", nav_reviews: "Reviews", nav_book: "Boeken",
         hero_title: "La Casa delle Fate",
         hero_sub: "Appartementen in een historisch gebouw uit 1700<br>in Solto Collina, aan het Iseomeer",
         hero_btn: "Ontdek de appartementen",
@@ -361,6 +418,7 @@
         act2_title: "San Defendente", act2_text: "Korte panoramische wandeling (ongeveer 40 minuten) naar het kerkje.",
         act3_title: "Iseomeer & omgeving", act3_text: "Boottochten, bezoeken aan Monte Isola, historische dorpen en lokale keuken.",
         more_info: "Meer info", discover: "Ontdek de route",
+        rev_title: "Wat gasten zeggen", rev_lead: "8,1 van 10 op Booking, uit 13 geverifieerde reviews. Een selectie van de mooiste.", rev_more: "Alle reviews op Booking lezen",
         book_title: "Boeken of informatie aanvragen", book_sub: "Neem contact met ons op voor beschikbaarheid en prijzen.",
         write_us: "Schrijf ons", name: "Naam", phone: "Telefoon", arrival: "Aankomstdatum", departure: "Vertrekdatum", message: "Bericht", send: "Verzoek versturen",
         or_whatsapp: "Of schrijf ons op WhatsApp", chat_mauro: "Chat met Mauro", phone_label: "Telefoon / WhatsApp: 351 975 2062"
