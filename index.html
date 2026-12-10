@@ -97,17 +97,6 @@
     }
 
 
-    .wx { background: #f7f4ef; border-bottom: 1px solid #eadfd4; }
-    .wx-inner { max-width: 900px; margin: 0 auto; padding: 12px 18px 8px;
-      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
-    .wx-place { margin: 0; font-family: 'Lora', serif; color: #1a4a6b; font-weight: 600; }
-    .wx-now { font-size: 1.55rem; color: #1a4a6b; font-weight: 700; line-height: 1.1; }
-    .wx-now small { display: block; font-size: 0.82rem; font-weight: 500; color: #555; margin-top: 2px; }
-    .wx-days { display: flex; gap: 18px; }
-    .wx-day { text-align: center; font-size: 0.82rem; color: #555; min-width: 4.2rem; }
-    .wx-day strong { display: block; color: #1a4a6b; font-size: 0.95rem; }
-    .wx-credit { margin: 0 0 0 auto; font-size: 0.72rem; color: #888; }
-    .wx-credit a { color: #8a4b32; }
 
     .rev-lead { text-align: center; color: #555; margin: -0.4rem auto 1.4rem; max-width: 40rem; }
     .rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
@@ -163,14 +152,6 @@
     <span data-i18n="offer">Prenota direttamente sul nostro sito e risparmia il 10%. Cancellazione gratuita fino a 7 giorni prima dell'arrivo.</span>
   </a>
 
-  <section class="wx" aria-label="Meteo">
-    <div class="wx-inner">
-      <p class="wx-place" data-i18n="wx_title">Meteo a Esmate</p>
-      <div class="wx-now" id="wx-now"><small data-i18n="wx_loading">Caricamento meteo…</small></div>
-      <div class="wx-days" id="wx-days"></div>
-      <p class="wx-credit"><a href="https://www.met.no/en/free-meteorological-data" target="_blank" rel="noopener">MET Norway</a> · <a href="https://www.3bmeteo.com/meteo/solto+collina" target="_blank" rel="noopener" data-i18n="wx_more">Previsioni complete</a></p>
-    </div>
-  </section>
 
   <section id="about" class="section">
     <div class="container" data-aos="fade-up">
@@ -344,8 +325,6 @@
         book_title: "Prenota o richiedi informazioni", book_sub: "Contattaci per disponibilità e prezzi. Ti risponderemo al più presto.",
         write_us: "Scrivici", name: "Nome", phone: "Telefono", arrival: "Data di arrivo", departure: "Data di partenza", message: "Messaggio", send: "Invia richiesta",
         or_whatsapp: "Oppure scrivici su WhatsApp", chat_mauro: "Chatta con Mauro", phone_label: "Telefono / WhatsApp: 351 975 2062",
-        wx_title: "Meteo a Esmate", wx_loading: "Caricamento meteo…", wx_more: "Previsioni complete",
-        wx_clear: "Sereno", wx_fair: "Poco nuvoloso", wx_partly: "Parzialmente nuvoloso", wx_cloudy: "Nuvoloso", wx_rain: "Pioggia", wx_snow: "Neve", wx_fog: "Nebbia", wx_thunder: "Temporale"
       },
       en: {
         logo: "La Casa delle Fate",
@@ -371,8 +350,6 @@
         book_title: "Book or request information", book_sub: "Contact us for availability and prices. We will reply as soon as possible.",
         write_us: "Write to us", name: "Name", phone: "Phone", arrival: "Arrival date", departure: "Departure date", message: "Message", send: "Send request",
         or_whatsapp: "Or write to us on WhatsApp", chat_mauro: "Chat with Mauro", phone_label: "Phone / WhatsApp: 351 975 2062",
-        wx_title: "Weather in Esmate", wx_loading: "Loading weather…", wx_more: "Full forecast",
-        wx_clear: "Clear", wx_fair: "Fair", wx_partly: "Partly cloudy", wx_cloudy: "Cloudy", wx_rain: "Rain", wx_snow: "Snow", wx_fog: "Fog", wx_thunder: "Thunderstorm"
       },
       de: {
         logo: "La Casa delle Fate",
@@ -398,8 +375,6 @@
         book_title: "Buchen oder Informationen anfragen", book_sub: "Kontaktieren Sie uns für Verfügbarkeit und Preise.",
         write_us: "Schreiben Sie uns", name: "Name", phone: "Telefon", arrival: "Anreisedatum", departure: "Abreisedatum", message: "Nachricht", send: "Anfrage senden",
         or_whatsapp: "Oder schreiben Sie uns auf WhatsApp", chat_mauro: "Chatte mit Mauro", phone_label: "Telefon / WhatsApp: 351 975 2062",
-        wx_title: "Wetter in Esmate", wx_loading: "Wetter wird geladen…", wx_more: "Vollständige Vorhersage",
-        wx_clear: "Klar", wx_fair: "Heiter", wx_partly: "Teilweise bewölkt", wx_cloudy: "Bewölkt", wx_rain: "Regen", wx_snow: "Schnee", wx_fog: "Nebel", wx_thunder: "Gewitter"
       },
       fr: {
         logo: "La Casa delle Fate",
@@ -425,8 +400,6 @@
         book_title: "Réserver ou demander des informations", book_sub: "Contactez-nous pour les disponibilités et les prix.",
         write_us: "Écrivez-nous", name: "Nom", phone: "Téléphone", arrival: "Date d'arrivée", departure: "Date de départ", message: "Message", send: "Envoyer la demande",
         or_whatsapp: "Ou écrivez-nous sur WhatsApp", chat_mauro: "Discuter avec Mauro", phone_label: "Téléphone / WhatsApp : 351 975 2062",
-        wx_title: "Météo à Esmate", wx_loading: "Chargement de la météo…", wx_more: "Prévisions complètes",
-        wx_clear: "Dégagé", wx_fair: "Peu nuageux", wx_partly: "Partiellement nuageux", wx_cloudy: "Nuageux", wx_rain: "Pluie", wx_snow: "Neige", wx_fog: "Brouillard", wx_thunder: "Orage"
       },
       nl: {
         logo: "La Casa delle Fate",
@@ -452,8 +425,6 @@
         book_title: "Boeken of informatie aanvragen", book_sub: "Neem contact met ons op voor beschikbaarheid en prijzen.",
         write_us: "Schrijf ons", name: "Naam", phone: "Telefoon", arrival: "Aankomstdatum", departure: "Vertrekdatum", message: "Bericht", send: "Verzoek versturen",
         or_whatsapp: "Of schrijf ons op WhatsApp", chat_mauro: "Chat met Mauro", phone_label: "Telefoon / WhatsApp: 351 975 2062",
-        wx_title: "Weer in Esmate", wx_loading: "Weer laden…", wx_more: "Volledige verwachting",
-        wx_clear: "Helder", wx_fair: "Licht bewolkt", wx_partly: "Gedeeltelijk bewolkt", wx_cloudy: "Bewolkt", wx_rain: "Regen", wx_snow: "Sneeuw", wx_fog: "Mist", wx_thunder: "Onweer"
       }
     };
 
@@ -470,72 +441,11 @@
       });
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
       document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`)?.classList.add('active');
-      if (typeof renderWx === 'function') renderWx();
     }
 
-    let wxSeries = null;
+
     const savedLang = localStorage.getItem('lang') || 'it';
     setLang(savedLang);
-
-    function wxKind(code) {
-      code = String(code || '').replace(/_(day|night|polartwilight)$/, '');
-      if (code.indexOf('thunder') >= 0) return 'thunder';
-      if (code.indexOf('snow') >= 0 || code.indexOf('sleet') >= 0) return 'snow';
-      if (code.indexOf('rain') >= 0 || code.indexOf('drizzle') >= 0) return 'rain';
-      if (code.indexOf('fog') >= 0) return 'fog';
-      if (code === 'clearsky') return 'clear';
-      if (code === 'fair') return 'fair';
-      if (code.indexOf('partly') >= 0) return 'partly';
-      return 'cloudy';
-    }
-    function wxLabel(kind) {
-      const lang = localStorage.getItem('lang') || 'it';
-      const pack = translations[lang] || translations.it;
-      return pack['wx_' + kind] || kind;
-    }
-    function renderWx() {
-      const nowEl = document.getElementById('wx-now');
-      const daysEl = document.getElementById('wx-days');
-      if (!nowEl || !wxSeries) return;
-      const lang = localStorage.getItem('lang') || 'it';
-      const now = Date.now();
-      let current = wxSeries[0];
-      for (const t of wxSeries) {
-        if (new Date(t.time).getTime() >= now - 30 * 60 * 1000) { current = t; break; }
-      }
-      const temp = Math.round(current.data.instant.details.air_temperature);
-      const symbol = (current.data.next_1_hours || current.data.next_6_hours || {}).summary || {};
-      nowEl.innerHTML = temp + '°<small>' + wxLabel(wxKind(symbol.symbol_code)) + '</small>';
-      const byDay = {};
-      wxSeries.forEach(t => {
-        const local = new Date(t.time);
-        const key = local.toLocaleDateString('en-CA', { timeZone: 'Europe/Rome' });
-        const hour = Number(local.toLocaleString('en-GB', { timeZone: 'Europe/Rome', hour: '2-digit', hour12: false }));
-        if (!byDay[key]) byDay[key] = { min: 99, max: -99, symbol: '', hour: 99 };
-        const c = t.data.instant.details.air_temperature;
-        byDay[key].min = Math.min(byDay[key].min, c);
-        byDay[key].max = Math.max(byDay[key].max, c);
-        const sym = (t.data.next_1_hours || t.data.next_6_hours || {}).summary;
-        if (sym && Math.abs(hour - 14) < Math.abs(byDay[key].hour - 14)) {
-          byDay[key].symbol = sym.symbol_code;
-          byDay[key].hour = hour;
-        }
-      });
-      const todayKey = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Rome' });
-      const keys = Object.keys(byDay).filter(k => k > todayKey).slice(0, 3);
-      daysEl.innerHTML = keys.map(k => {
-        const d = byDay[k];
-        const name = new Date(k + 'T12:00:00').toLocaleDateString(lang, { weekday: 'short', timeZone: 'Europe/Rome' });
-        return '<div class="wx-day">' + name + '<strong>' + Math.round(d.max) + '° / ' + Math.round(d.min) + '°</strong>' + wxLabel(wxKind(d.symbol)) + '</div>';
-      }).join('');
-    }
-    fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=45.79&lon=10.03')
-      .then(r => r.json())
-      .then(d => { wxSeries = d.properties.timeseries; renderWx(); })
-      .catch(() => {
-        const nowEl = document.getElementById('wx-now');
-        if (nowEl) nowEl.innerHTML = '<small><a href="https://www.3bmeteo.com/meteo/solto+collina">3B Meteo</a></small>';
-      });
 
     function toggleMenu() {
       document.getElementById('navMenu').classList.toggle('show');
