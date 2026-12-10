@@ -70,6 +70,8 @@
     .modal-content { background: white; margin: 2% auto; padding: 20px; width: 90%; max-width: 1100px; max-height: 90vh; overflow-y: auto; border-radius: 12px; position: relative; }
     .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 15px 0; }
     .gallery img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; cursor: pointer; }
+    #photoView { z-index: 11000; }
+    #photoView img { width: auto; height: auto; max-width: 100%; max-height: 85vh; object-fit: contain; }
     .close { position: absolute; top: 10px; right: 15px; font-size: 28px; cursor: pointer; }
     #amenities { text-align: left; margin-top: 1rem; font-size: 0.95rem; color: #333; }
     #amenities h4 { margin: 1rem 0 0.35rem; color: #1a4a6b; font-size: 1rem; }
@@ -112,7 +114,9 @@
       .lang-switcher { top: 6px; right: 6px; }
       .lang-btn { width: 28px; height: 28px; }
       .gallery { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
-      .gallery img { height: 120px; }
+      .gallery img { height: 140px; max-height: 32vh; }
+      #photoView { padding: 12px; }
+      #photoView img { max-height: 78vh; }
       .modal-content { width: 95%; padding: 12px; }
       .rev-grid { grid-template-columns: 1fr; }
     }
@@ -294,6 +298,10 @@
       <div id="modalDesc"></div>
       <div id="amenities"></div>
     </div>
+  </div>
+  <div id="photoView" class="lightbox" onclick="closePhoto()">
+    <span class="close-lightbox">&times;</span>
+    <img id="photoViewImg" alt="" onclick="event.stopPropagation()">
   </div>
 
   <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
@@ -484,14 +492,57 @@
       const codesKey = { 1: 'apt1_codes', 2: 'apt2_codes' }[id];
       document.getElementById('modalTitle').innerText = (translations[lang] && translations[lang][titleKey]) || apt.title;
       document.getElementById('modalDesc').innerHTML = '<p>' + ((translations[lang] && translations[lang][descKey]) || apt.desc) + '</p><p class="apt-codes">' + ((translations[lang] && translations[lang][codesKey]) || '') + '</p>';
-      document.getElementById('gallery').innerHTML = apt.images.map(src => '<img src="' + src + '" onclick="this.requestFullscreen?.() || window.open(this.src)">').join('');
+      document.getElementById('gallery').innerHTML = apt.images.map(function (src) {
+        return '<img src="' + src + '" alt="" onclick="openPhoto(\'' + src + '\')">';
+      }).join('');
       document.getElementById('amenities').innerHTML = getAmenities(id, lang);
       document.getElementById('modal').style.display = 'flex';
+      if (!(history.state && (history.state.cdf === 'gallery' || history.state.cdf === 'photo'))) {
+        history.pushState({ cdf: 'gallery' }, '');
+      }
+    }
+
+    function openPhoto(src) {
+      document.getElementById('photoViewImg').src = src;
+      document.getElementById('photoView').style.display = 'flex';
+      if (!(history.state && history.state.cdf === 'photo')) history.pushState({ cdf: 'photo' }, '');
+    }
+
+    function hidePhoto() {
+      document.getElementById('photoView').style.display = 'none';
+      document.getElementById('photoViewImg').src = '';
+    }
+
+    function hideModal() {
+      document.getElementById('modal').style.display = 'none';
+      hidePhoto();
+    }
+
+    function closePhoto() {
+      if (history.state && history.state.cdf === 'photo') history.back();
+      else hidePhoto();
     }
 
     function closeModal() {
-      document.getElementById('modal').style.display = 'none';
+      if (history.state && history.state.cdf === 'photo') history.go(-2);
+      else if (history.state && history.state.cdf === 'gallery') history.back();
+      else hideModal();
     }
+
+    window.addEventListener('popstate', function () {
+      const where = history.state && history.state.cdf;
+      if (where === 'photo') {
+        document.getElementById('modal').style.display = 'flex';
+        document.getElementById('photoView').style.display = 'flex';
+      } else if (where === 'gallery') {
+        hidePhoto();
+        document.getElementById('modal').style.display = 'flex';
+      } else {
+        hideModal();
+      }
+    });
+
+    if (history.state && history.state.cdf) history.replaceState(null, '');
   </script>
 </body>
 </html>
