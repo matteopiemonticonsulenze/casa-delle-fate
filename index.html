@@ -473,11 +473,10 @@
       if (typeof renderWx === 'function') renderWx();
     }
 
+    let wxSeries = null;
     const savedLang = localStorage.getItem('lang') || 'it';
     setLang(savedLang);
 
-
-    let wxSeries = null;
     function wxKind(code) {
       code = String(code || '').replace(/_(day|night|polartwilight)$/, '');
       if (code.indexOf('thunder') >= 0) return 'thunder';
